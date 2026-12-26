@@ -10,6 +10,12 @@
       ref="editorRef"
       class="editor-component"
     />
+    <LineGutter
+      v-if="editorLineNumbers && editor && viewport && !sourceCode"
+      :muya="editor"
+      :viewport="viewport"
+      :file-id="currentFile?.id"
+    />
     <media-viewer
       ref="mediaViewer"
       @open-change="viewerOpen = $event"
@@ -87,6 +93,7 @@ import {
   nextTick,
   markRaw
 } from 'vue'
+import LineGutter from './LineGutter.vue'
 import log from 'electron-log'
 import {
   Muya,
@@ -205,6 +212,7 @@ const {
   fontSize,
   codeFontSize,
   codeFontFamily,
+  editorLineNumbers,
   codeBlockLineNumbers,
   trimUnnecessaryCodeBlockEmptyLines,
   editorFontFamily,
@@ -1110,6 +1118,7 @@ const handleUploadedImage = (url: unknown, deletionUrl?: unknown) => {
 }
 
 // The engine DOM node owns scrolling as well as contenteditable.
+const viewport = computed(() => getScrollContainer())
 const getScrollContainer = (): HTMLElement | null =>
   (editor.value?.domNode as HTMLElement | undefined) ?? null
 

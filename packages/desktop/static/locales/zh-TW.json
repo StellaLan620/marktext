@@ -120,6 +120,7 @@
       "toggleTabbar": "切換標籤欄",
       "commandPalette": "命令面板",
       "sourceCodeMode": "原始碼模式",
+      "editorLineNumbers": "顯示行號",
       "typewriterMode": "打字機模式",
       "focusMode": "專注模式",
       "toggleTableOfContents": "顯示目錄",

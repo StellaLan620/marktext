@@ -120,6 +120,7 @@
       "toggleTabbar": "Tabbalk in-/uitschakelen",
       "commandPalette": "Opdrachtpalet",
       "sourceCodeMode": "Broncodeweergave",
+      "editorLineNumbers": "Regelnummers tonen",
       "typewriterMode": "Typemachinestand",
       "focusMode": "Focusstand",
       "toggleTableOfContents": "Inhoudsopgave tonen",

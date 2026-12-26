@@ -120,6 +120,7 @@
       "toggleTabbar": "Sekme Çubuğunu Aç/Kapat",
       "commandPalette": "Komut Paleti",
       "sourceCodeMode": "Kaynak Kod Modu",
+      "editorLineNumbers": "Satır numaralarını göster",
       "typewriterMode": "Daktilo Modu",
       "focusMode": "Odak Modu",
       "toggleTableOfContents": "İçindekileri göster",

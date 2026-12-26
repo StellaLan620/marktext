@@ -120,6 +120,7 @@
       "toggleTabbar": "Toggle Tabbar",
       "commandPalette": "Command Palette",
       "sourceCodeMode": "Source Code Mode",
+      "editorLineNumbers": "Show Line Numbers",
       "typewriterMode": "Typewriter Mode",
       "focusMode": "Focus Mode",
       "toggleTableOfContents": "Show Table of Contents",

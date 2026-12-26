@@ -120,6 +120,7 @@
       "toggleTabbar": "タブバーの切り替え",
       "commandPalette": "コマンドパレット",
       "sourceCodeMode": "ソースコードモード",
+      "editorLineNumbers": "行番号を表示",
       "typewriterMode": "タイプライターモード",
       "focusMode": "フォーカスモード",
       "toggleTableOfContents": "目次を表示",

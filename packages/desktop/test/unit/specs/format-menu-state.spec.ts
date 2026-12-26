@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { type Menu, type MenuItemConstructorOptions } from 'electron'
+import { ipcMain, type Menu, type MenuItemConstructorOptions } from 'electron'
 
 // `@/store/editor` transitively imports `@/config`, which reads
 // `window.path.sep` at module load (normally injected by the preload bridge).
@@ -15,7 +15,7 @@ vi.hoisted(() => {
 // disk). None of that is exercised here — we only build the menu structure and
 // read accelerators — so stub the heavy surfaces to keep the slice hermetic.
 vi.mock('electron', () => ({
-  ipcMain: { on: () => {}, emit: () => {}, handle: () => {} },
+  ipcMain: { on: () => {}, emit: vi.fn(), handle: () => {} },
   BrowserWindow: { fromWebContents: () => undefined, getAllWindows: () => [] }
 }))
 vi.mock('electron-log', () => ({ default: { error: vi.fn(), info: vi.fn(), warn: vi.fn() } }))
@@ -208,6 +208,16 @@ describe('menu template accelerators match the platform keybinding tables (Parag
       })
     }
   }
+
+  it.each([true, false])('restores and toggles editor line numbers from View (%s)', checked => {
+    const keys = makeMapKeybindings(new Map()) as Parameters<typeof viewTemplate>[0]
+    const items = viewTemplate(keys, checked).submenu as MenuItemConstructorOptions[]
+    const item = items.find(entry => entry.id === 'editorLineNumbersMenuItem')
+    expect(item).toMatchObject({ type: 'checkbox', checked })
+    const click = item!.click as (entry: { checked: boolean }) => void
+    click({ checked: !checked })
+    expect(ipcMain.emit).toHaveBeenLastCalledWith('set-user-preference', { editorLineNumbers: !checked })
+  })
 
   // Spot-check the specific ids the checklist calls out, against the real table
   // values, so a wholesale table edit is caught even if the pass-through holds.

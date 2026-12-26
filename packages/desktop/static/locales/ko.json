@@ -120,6 +120,7 @@
       "toggleTabbar": "탭바 토글",
       "commandPalette": "명령 팔레트",
       "sourceCodeMode": "소스 코드 모드",
+      "editorLineNumbers": "줄 번호 표시",
       "typewriterMode": "타자기 모드",
       "focusMode": "집중 모드",
       "toggleTableOfContents": "목차 표시",

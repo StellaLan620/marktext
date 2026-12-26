@@ -120,6 +120,7 @@
       "toggleTabbar": "Mostra/nascondi barra delle schede",
       "commandPalette": "Elenco dei comandi",
       "sourceCodeMode": "Modalità codice sorgente",
+      "editorLineNumbers": "Mostra i numeri di riga",
       "typewriterMode": "Modalità macchina da scrivere",
       "focusMode": "Modalità focalizzata",
       "toggleTableOfContents": "Mostra/nascondi Sommario",

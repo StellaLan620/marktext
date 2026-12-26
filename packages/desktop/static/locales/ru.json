@@ -120,6 +120,7 @@
       "toggleTabbar": "Показать/скрыть панель вкладок",
       "commandPalette": "Палитра команд",
       "sourceCodeMode": "Режим исходного кода",
+      "editorLineNumbers": "Показывать номера строк",
       "typewriterMode": "Режим печатной машинки",
       "focusMode": "Режим фокусировки",
       "toggleTableOfContents": "Показать оглавление",

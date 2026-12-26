@@ -120,6 +120,7 @@
       "toggleTabbar": "Alternar Barra de Abas",
       "commandPalette": "Paleta de Comandos",
       "sourceCodeMode": "Modo Código Fonte",
+      "editorLineNumbers": "Mostrar números de linha",
       "typewriterMode": "Modo Máquina de Escrever",
       "focusMode": "Modo Foco",
       "toggleTableOfContents": "Mostrar sumário",

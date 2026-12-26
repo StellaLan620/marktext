@@ -120,6 +120,7 @@
       "toggleTabbar": "Tab-Leiste umschalten",
       "commandPalette": "Befehlspalette",
       "sourceCodeMode": "Quellcode-Modus",
+      "editorLineNumbers": "Zeilennummern anzeigen",
       "typewriterMode": "Schreibmaschinen-Modus",
       "focusMode": "Fokus-Modus",
       "toggleTableOfContents": "Inhaltsverzeichnis anzeigen",

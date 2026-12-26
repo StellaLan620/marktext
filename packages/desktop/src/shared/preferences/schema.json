@@ -138,6 +138,11 @@
     "type": "boolean",
     "default": true
   },
+  "editorLineNumbers": {
+    "description": "Editor--Show line numbers in editing mode",
+    "type": "boolean",
+    "default": true
+  },
   "sourceCodeLineNumbers": {
     "description": "Editor--Show line numbers in source code mode",
     "type": "boolean",

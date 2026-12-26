@@ -120,6 +120,7 @@
       "toggleTabbar": "Basculer la barre d'onglets",
       "commandPalette": "Palette de commandes",
       "sourceCodeMode": "Mode code source",
+      "editorLineNumbers": "Afficher les numéros de ligne",
       "typewriterMode": "Mode machine à écrire",
       "focusMode": "Mode focus",
       "toggleTableOfContents": "Afficher la table des matières",

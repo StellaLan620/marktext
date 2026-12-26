@@ -1,9 +1,9 @@
-import { type BrowserWindow, type MenuItemConstructorOptions } from 'electron'
+import { ipcMain, type BrowserWindow, type MenuItemConstructorOptions } from 'electron'
 import * as actions from '../actions/view'
 import { t } from '../../i18n'
 import type Keybindings from '../../keyboard/shortcutHandler'
 
-export default function(keybindings: Keybindings): MenuItemConstructorOptions {
+export default function(keybindings: Keybindings, showLineNumbers = true): MenuItemConstructorOptions {
   const submenu: MenuItemConstructorOptions[] = [
     {
       label: t('menu.view.commandPalette'),
@@ -32,6 +32,15 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
       checked: false,
       click(_item, focusedWindow) {
         actions.toggleSourceCodeMode(focusedWindow as BrowserWindow | undefined)
+      }
+    },
+    {
+      id: 'editorLineNumbersMenuItem',
+      label: t('menu.view.editorLineNumbers'),
+      type: 'checkbox',
+      checked: showLineNumbers,
+      click(item) {
+        ipcMain.emit('set-user-preference', { editorLineNumbers: item.checked })
       }
     },
     {
