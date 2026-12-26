@@ -6,6 +6,7 @@
     <span
       v-for="row in visible"
       :key="row.line"
+      :class="{ active: selected && row.line >= selected.start && row.line <= selected.end }"
       :style="{ top: row.y + 'px' }"
     >{{ row.line }}</span>
   </div>
@@ -18,6 +19,31 @@ import { onMounted, onBeforeUnmount, shallowRef, watch } from 'vue'
 const props = defineProps<{ muya: Muya; viewport: HTMLElement; fileId?: string }>()
 type Row = { line: number; y: number }
 const visible = shallowRef<Row[]>([])
+const selected = shallowRef<{ start: number; end: number } | null>(null)
+let blockLines = new WeakMap<Node, number>()
+
+function lineAt(node: Node, offset: number) {
+  for (let block: Node | null = node; block; block = block.parentNode) {
+    const first = blockLines.get(block)
+    if (first === undefined) continue
+    const prefix = document.createRange()
+    prefix.selectNodeContents(block)
+    prefix.setEnd(node, offset)
+    return first + (prefix.toString().match(/\n/g)?.length ?? 0)
+  }
+}
+
+function updateSelection() {
+  const selection = document.getSelection()
+  const range = selection?.rangeCount ? selection.getRangeAt(0) : null
+  if (!range || !props.viewport.contains(range.commonAncestorContainer)) {
+    selected.value = null
+    return
+  }
+  const start = lineAt(range.startContainer, range.startOffset)
+  const end = range.collapsed ? start : lineAt(range.endContainer, range.endOffset)
+  selected.value = start && end ? { start, end } : null
+}
 let rows: Row[] = []
 let frame = 0
 let timer = 0
@@ -62,6 +88,7 @@ function measure() {
   const source = jsonState.getMarkdownFromState(state)
   const origin = props.viewport.getBoundingClientRect().top - props.viewport.scrollTop
   const result: Row[] = []
+  blockLines = new WeakMap()
   const range = document.createRange()
   let line = 1
   for (const match of source.matchAll(/\n|\uE000(\d+)\uE001/g)) {
@@ -70,7 +97,9 @@ function measure() {
       continue
     }
     const el = blocks[Number(match[1])]
-    if (!el || !el.getClientRects().length || result.at(-1)?.line === line) continue
+    if (!el) continue
+    blockLines.set(el, line)
+    if (!el.getClientRects().length || result.at(-1)?.line === line) continue
     const rect = el.getBoundingClientRect()
     const height = parseFloat(getComputedStyle(el).lineHeight) || 22
     const add = (n: number, center: number) => {
@@ -93,6 +122,7 @@ function measure() {
     }
   }
   rows = result
+  updateSelection()
   paint()
 }
 
@@ -113,6 +143,7 @@ watch(() => props.fileId, schedule)
 onMounted(() => {
   const root = props.viewport
   root.addEventListener('scroll', scroll)
+  document.addEventListener('selectionchange', updateSelection)
   resize.observe(root)
   resize.observe(root.querySelector('.mu-container') || root)
   changes.observe(root, { childList: true, characterData: true, subtree: true })
@@ -120,6 +151,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   props.viewport.removeEventListener('scroll', scroll)
+  document.removeEventListener('selectionchange', updateSelection)
   resize.disconnect()
   changes.disconnect()
   clearTimeout(timer)
@@ -137,11 +169,20 @@ onBeforeUnmount(() => {
   user-select: none;
   font: 12px/1.2 Consolas, monospace;
   color: var(--editorColor);
-  opacity: 0.6;
 }
 .line-gutter span {
+  opacity: 0.6;
   position: absolute;
   right: 6px;
   transform: translateY(-50%);
+}
+.line-gutter span.active {
+  opacity: 1;
+  font-weight: bold;
+  color: var(--themeColor);
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 4px;
+  padding: 3px 5px;
+  right: 1px;
 }
 </style>
