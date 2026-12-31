@@ -292,6 +292,8 @@
     }
   },
   "titleBar": {
+    "pathCopied": "ファイルパスをコピーしました",
+    "pathCopyFailed": "パスをコピーできませんでした",
     "applicationMenu": "アプリケーションメニュー",
     "minimize": "最小化",
     "maximize": "最大化",

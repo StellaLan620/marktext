@@ -292,6 +292,8 @@
     }
   },
   "titleBar": {
+    "pathCopied": "复制成功，完整文件路径已复制",
+    "pathCopyFailed": "文件路径复制失败",
     "applicationMenu": "应用程序菜单",
     "minimize": "最小化",
     "maximize": "最大化",

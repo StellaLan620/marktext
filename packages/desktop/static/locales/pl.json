@@ -292,6 +292,8 @@
     }
   },
   "titleBar": {
+    "pathCopied": "Skopiowano ścieżkę pliku",
+    "pathCopyFailed": "Nie udało się skopiować ścieżki",
     "applicationMenu": "Menu aplikacji",
     "minimize": "Minimalizuj",
     "maximize": "Maksymalizuj",

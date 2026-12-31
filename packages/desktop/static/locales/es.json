@@ -292,6 +292,8 @@
     }
   },
   "titleBar": {
+    "pathCopied": "Ruta copiada",
+    "pathCopyFailed": "No se pudo copiar la ruta",
     "applicationMenu": "Menú de la aplicación",
     "minimize": "Minimizar",
     "maximize": "Maximizar",

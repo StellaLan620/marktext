@@ -1,5 +1,14 @@
 <template>
   <div>
+    <Teleport to="body">
+      <div
+        v-if="copyTip"
+        role="status"
+        class="path-copy-tip"
+      >
+        {{ copyTip }}
+      </div>
+    </Teleport>
     <div
       class="title-bar-editor-bg"
       :class="{ 'tabs-visible': showTabBar }"
@@ -24,7 +33,16 @@
             class="save-dot"
             :class="{ show: !isSaved }"
           />
-          <span class="path">
+          <span
+            class="path"
+            :class="{ 'title-no-drag': pathname }"
+            :role="pathname ? 'button' : undefined"
+            :tabindex="pathname ? 0 : undefined"
+            :title="pathname ? t('contextMenu.tabs.copyPath') : undefined"
+            @click.stop="copyFilePath"
+            @keydown.enter.prevent.stop="copyFilePath"
+            @keydown.space.prevent.stop="copyFilePath"
+          >
             <bdi dir="ltr">
               <span
                 v-for="(path, index) of paths"
@@ -41,7 +59,7 @@
               <span
                 class="filename"
                 :class="{ isOsx: platform === 'darwin' }"
-                @click="rename"
+                @contextmenu.prevent="rename"
               >
                 {{ filename }}
               </span>
@@ -253,6 +271,17 @@ const handleMenuClick = () => {
   window.electron.windowControl.popupApplicationMenu({ x: 23, y: 20 })
 }
 
+const copyTip = ref('')
+let tipTimer: ReturnType<typeof setTimeout> | undefined
+
+const copyFilePath = async() => {
+  if (!props.pathname) return
+  const copied = await window.electron.clipboard.writeText(props.pathname).catch(() => false)
+  copyTip.value = copied ? t('titleBar.pathCopied') : t('titleBar.pathCopyFailed')
+  clearTimeout(tipTimer)
+  tipTimer = setTimeout(() => { copyTip.value = '' }, 1800)
+}
+
 const rename = () => {
   if (props.platform === 'darwin') {
     editorStore.RESPONSE_FOR_RENAME()
@@ -284,6 +313,7 @@ const offLeaveFullScreen = window.electron.ipcRenderer.on(
 )
 
 onBeforeUnmount(() => {
+  clearTimeout(tipTimer)
   offMaximize()
   offUnmaximize()
   offEnterFullScreen()
@@ -292,6 +322,26 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.path[role="button"] {
+  cursor: pointer;
+}
+.path[role="button"]:hover {
+  color: var(--themeColor);
+}
+.path-copy-tip {
+  position: fixed;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10001;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: var(--editorColor);
+  color: var(--editorBgColor);
+  font-size: 13px;
+  pointer-events: none;
+}
+
 .title-bar-editor-bg {
   height: var(--titleBarHeight);
   background: var(--editorBgColor);

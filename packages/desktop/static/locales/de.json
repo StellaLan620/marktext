@@ -292,6 +292,8 @@
     }
   },
   "titleBar": {
+    "pathCopied": "Dateipfad kopiert",
+    "pathCopyFailed": "Kopieren fehlgeschlagen",
     "applicationMenu": "Anwendungsmenü",
     "minimize": "Minimieren",
     "maximize": "Maximieren",

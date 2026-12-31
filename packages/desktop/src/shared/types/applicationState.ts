@@ -63,7 +63,7 @@ export interface WindowLayoutState {
     position: 'left' | 'right'
     preferredWidthPx: number
   }
-  tabBar: { visible: boolean }
+  tabBar: { visible: boolean; initialized?: boolean }
   // Store intent before focus/read-only modes temporarily suppress UI elements.
   modes: { sourceCode: boolean; focus: boolean; typewriter: boolean }
 }

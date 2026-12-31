@@ -151,7 +151,7 @@ export const useLayoutStore = defineStore('layout', () => {
         position: outlinePosition.value,
         preferredWidthPx: outlineWidth.value
       },
-      tabBar: { visible: showTabBar.value },
+      tabBar: { visible: showTabBar.value, initialized: true },
       modes: {
         sourceCode: preferencesStore.sourceCode,
         focus: preferencesStore.focus,

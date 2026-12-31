@@ -292,6 +292,8 @@
     }
   },
   "titleBar": {
+    "pathCopied": "파일 경로 복사 완료",
+    "pathCopyFailed": "파일 경로 복사 실패",
     "applicationMenu": "애플리케이션 메뉴",
     "minimize": "최소화",
     "maximize": "최대화",

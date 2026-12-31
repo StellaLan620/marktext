@@ -292,6 +292,8 @@
     }
   },
   "titleBar": {
+    "pathCopied": "Bestandspad gekopieerd",
+    "pathCopyFailed": "Kopiëren mislukt",
     "applicationMenu": "Toepassingsmenu",
     "minimize": "Minimaliseren",
     "maximize": "Maximaliseren",

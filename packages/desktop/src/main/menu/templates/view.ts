@@ -81,7 +81,7 @@ export default function(keybindings: Keybindings, showLineNumbers = true): MenuI
       id: 'tabBarMenuItem',
       accelerator: keybindings.getAccelerator('view.toggle-tabbar') ?? undefined,
       type: 'checkbox',
-      checked: false,
+      checked: true,
       click(_item, focusedWindow) {
         actions.toggleTabBar(focusedWindow as BrowserWindow | undefined)
       }

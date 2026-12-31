@@ -292,6 +292,8 @@
     }
   },
   "titleBar": {
+    "pathCopied": "Путь скопирован",
+    "pathCopyFailed": "Не удалось скопировать путь",
     "applicationMenu": "Меню приложения",
     "minimize": "Свернуть",
     "maximize": "Развернуть",

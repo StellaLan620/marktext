@@ -292,6 +292,8 @@
     }
   },
   "titleBar": {
+    "pathCopied": "Chemin copié",
+    "pathCopyFailed": "Échec de la copie du chemin",
     "applicationMenu": "Menu de l'application",
     "minimize": "Réduire",
     "maximize": "Agrandir",

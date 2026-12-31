@@ -86,7 +86,8 @@ const layout = (value: unknown): WindowLayoutState => {
     if (finite(value.outline.preferredWidthPx))
       result.outline.preferredWidthPx = Math.max(180, Math.min(600, value.outline.preferredWidthPx))
   }
-  if (object(value.tabBar) && typeof value.tabBar.visible === 'boolean')
+  // Older layouts saved the hidden default even when the user never toggled tabs.
+  if (object(value.tabBar) && value.tabBar.initialized === true && typeof value.tabBar.visible === 'boolean')
     result.tabBar.visible = value.tabBar.visible
   if (object(value.modes)) {
     for (const key of ['sourceCode', 'focus', 'typewriter'] as const) {

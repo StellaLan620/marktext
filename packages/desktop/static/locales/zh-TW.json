@@ -292,6 +292,8 @@
     }
   },
   "titleBar": {
+    "pathCopied": "已複製完整檔案路徑",
+    "pathCopyFailed": "檔案路徑複製失敗",
     "applicationMenu": "應用程式選單",
     "minimize": "最小化",
     "maximize": "最大化",
